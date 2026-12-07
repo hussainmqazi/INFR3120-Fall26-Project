@@ -1,9 +1,9 @@
 <section id="watchlist" class="box">
     <h2>My Movie Watchlist</h2>
 
-    <p>Total Movies: {{ movies.length }}</p>
+    <p>Total Movies: {{ movies().length }}</p>
 
-    @if (movies.length === 0) {
+    @if (movies().length === 0) {
         <p>No movies added yet.</p>
     }
 
@@ -15,21 +15,31 @@
                     <th>Genre</th>
                     <th>Year</th>
                     <th>Status</th>
-                    <th>Actions</th>
+                    @if (auth.isLoggedIn()) {
+                        <th>Actions</th>
+                    }
                 </tr>
             </thead>
 
             <tbody>
-                @for (movie of movies; track $index) {
+                @for (movie of movies(); track movie._id) {
                     <tr>
                         <td>{{ movie.title }}</td>
                         <td>{{ movie.genre }}</td>
                         <td>{{ movie.year }}</td>
                         <td>{{ movie.status }}</td>
-                        <td>
-                            <button disabled>Edit</button>
-                            <button disabled>Delete</button>
-                        </td>
+
+                        @if (auth.isLoggedIn()) {
+                            <td>
+                                <button [routerLink]="['/movies/edit', movie._id]">
+                                    Edit
+                                </button>
+
+                                <button (click)="deleteMovie(movie._id!)">
+                                    Delete
+                                </button>
+                            </td>
+                        }
                     </tr>
                 }
             </tbody>
