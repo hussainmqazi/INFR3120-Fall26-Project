@@ -8,7 +8,7 @@ import { tap } from 'rxjs';
 export class Auth {
 
   private http = inject(HttpClient);
-  private api = 'http://localhost:3000/api/auth';
+  private api = 'https://movievault-d1u0.onrender.com/api/auth';
   private loggedIn = signal(!!this.getToken());
 
   // Register a new account
