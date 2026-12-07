@@ -12,9 +12,9 @@ export class Auth {
   private loggedIn = signal(!!this.getToken());
 
   // Register a new account
-  register(name: string, email: string, password: string) {
+  register(username: string, email: string, password: string) {
     return this.http.post(this.api + '/register', {
-      name, email, password
+      username, email, password
     });
   }
 
