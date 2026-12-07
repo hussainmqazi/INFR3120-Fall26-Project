@@ -10,9 +10,9 @@ import { authGuard } from './guards/auth-guard';
 export const routes: Routes = [
     { path: '', component: Home },
     { path: 'movies', component: Movies },
-    { path: 'movies/add', component: AddMovie },
 
-    // Only logged-in users can edit movies
+    // Protect pages that require login
+    { path: 'movies/add', component: AddMovie, canActivate: [authGuard] },
     { path: 'movies/edit/:id', component: EditMovie, canActivate: [authGuard] },
 
     { path: 'login', component: Login },
