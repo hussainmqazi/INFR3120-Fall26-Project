@@ -1,9 +1,18 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Movie } from '../../models/movie';
 
 @Component({
-  imports: [],
-  selector: 'app-add-movie',
-  styleUrl: './add-movie.css',
-  templateUrl: './add-movie.html',
+    imports: [FormsModule],
+    selector: 'app-add-movie',
+    styleUrl: './add-movie.css',
+    templateUrl: './add-movie.html',
 })
-export class AddMovie {}
+export class AddMovie {
+    movie: Movie = {
+        title: '',
+        genre: '',
+        year: 2026,
+        status: ''
+    };
+}
