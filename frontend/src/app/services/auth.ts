@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { tap } from 'rxjs';
 
@@ -9,6 +9,7 @@ export class Auth {
 
   private http = inject(HttpClient);
   private api = 'http://localhost:3000/api/auth';
+  private loggedIn = signal(!!this.getToken());
 
   // Register a new account
   register(name: string, email: string, password: string) {
@@ -25,6 +26,7 @@ export class Auth {
       tap(response => {
         if (typeof window !== 'undefined') {
           localStorage.setItem('token', response.token);
+          this.loggedIn.set(true);
         }
       })
     );
@@ -40,7 +42,7 @@ export class Auth {
 
   // Check if the user is logged in
   isLoggedIn() {
-    return !!this.getToken();
+    return this.loggedIn();
   }
 
   // Remove the token when logging out
@@ -48,5 +50,6 @@ export class Auth {
     if (typeof window !== 'undefined') {
       localStorage.removeItem('token');
     }
+    this.loggedIn.set(false);
   }
 }
