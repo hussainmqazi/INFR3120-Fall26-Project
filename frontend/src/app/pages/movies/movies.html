@@ -1,10 +1,11 @@
-<!-- Movie list -->
 <section id="watchlist" class="box">
     <h2>My Movie Watchlist</h2>
 
-    <p>Total Movies: <span id="movie-count">0</span></p>
+    <p>Total Movies: {{ movies.length }}</p>
 
-    <p id="empty-message"></p>
+    @if (movies.length === 0) {
+        <p>No movies added yet.</p>
+    }
 
     <div class="table-container">
         <table>
@@ -18,7 +19,19 @@
                 </tr>
             </thead>
 
-            <tbody id="movie-list">
+            <tbody>
+                @for (movie of movies; track $index) {
+                    <tr>
+                        <td>{{ movie.title }}</td>
+                        <td>{{ movie.genre }}</td>
+                        <td>{{ movie.year }}</td>
+                        <td>{{ movie.status }}</td>
+                        <td>
+                            <button disabled>Edit</button>
+                            <button disabled>Delete</button>
+                        </td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>
