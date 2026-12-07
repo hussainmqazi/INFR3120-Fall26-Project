@@ -4,16 +4,16 @@ import { Auth } from '../services/auth';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
-  const token = inject(Auth).getToken();
+    const token = inject(Auth).getToken();
 
-  // Attach the token to backend requests
-  if (token && req.url.startsWith('http://localhost:3000/api/')) {
-    req = req.clone({
-      setHeaders: {
-        Authorization: 'Bearer ' + token
-      }
-    });
-  }
+    // Attach the token to backend requests
+    if (token && req.url.startsWith('https://movievault-d1u0.onrender.com/api/')) {
+        req = req.clone({
+            setHeaders: {
+                Authorization: 'Bearer ' + token
+            }
+        });
+    }
 
-  return next(req);
+    return next(req);
 };
